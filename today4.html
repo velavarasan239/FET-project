@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TripTales - Travel Blog</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f7f6;
+    color: #333;
+}
+
+header {
+    background: #176b65;
+    color: white;
+    text-align: center;
+    padding: 35px;
+}
+
+header h1 {
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+main {
+    width: 85%;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+.form-section, .stories-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px #ccc;
+}
+
+h2 {
+    color: #176b65;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+button {
+    background: #176b65;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 18px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #104c48;
+}
+
+#message {
+    margin-top: 12px;
+    font-weight: bold;
+}
+
+.story-card {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px #ddd;
+}
+
+.story-card h3 {
+    color: #176b65;
+    margin-bottom: 12px;
+}
+
+.story-date {
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.story-card p {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.empty {
+    color: #777;
+    text-align: center;
+    padding: 15px;
+}
+
+footer {
+    background: #176b65;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 95%;
+    }
+
+    header h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>TripTales 🌍</h1>
+    <p>Explore the World, Share Your Stories!</p>
+</header>
+
+<main>
+
+<section class="form-section">
+    <h2>Share Your Travel Story</h2>
+
+    <form id="storyForm">
+
+        <label for="titlePlace">Story Title</label>
+        <input type="text" id="titlePlace"
+        placeholder="Example: My Trip to Varkala" required>
+
+        <label for="story">Your Travel Story</label>
+        <textarea id="story"
+        placeholder="Write about your experience..."
+        required></textarea>
+
+        <button type="submit">Publish Story</button>
+
+        <p id="message"></p>
+
+    </form>
+</section>
+
+<section class="stories-section">
+    <h2>Travel Stories</h2>
+
+    <div id="storiesContainer">
+        <p class="empty">
+            No stories published yet. Be the first!
+        </p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>&copy; 2026 TripTales | Share Your Journey</p>
+</footer>
+
+<script>
+
+const form = document.getElementById("storyForm");
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const titlePlace =
+    document.getElementById("titlePlace").value.trim();
+
+    const story =
+    document.getElementById("story").value.trim();
+
+    const message =
+    document.getElementById("message");
+
+    if (titlePlace === "" || story === "") {
+        message.style.color = "red";
+        message.textContent =
+        "Please enter both title and story!";
+        return;
+    }
+
+    // Create story card
+    const card = document.createElement("article");
+    card.className = "story-card";
+
+    // Story title
+    const heading = document.createElement("h3");
+    heading.textContent = titlePlace;
+
+    // Automatic publishing date
+    const date = document.createElement("div");
+    date.className = "story-date";
+
+    date.textContent = new Intl.DateTimeFormat("en-GB", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    }).format(new Date());
+
+    // Story content
+    const content = document.createElement("p");
+    content.textContent = story;
+
+    // Arrange elements
+    card.append(heading, date, content);
+
+    // Add story to page
+    const container =
+    document.getElementById("storiesContainer");
+
+    const empty = container.querySelector(".empty");
+
+    if (empty) {
+        empty.remove();
+    }
+
+    container.prepend(card);
+
+    // Success message
+    message.style.color = "green";
+    message.textContent =
+    "Your travel story was published successfully!";
+
+    // Clear form
+    form.reset();
+
+});
+
+</script>
+
+</body>
+</html>
